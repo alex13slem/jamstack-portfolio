@@ -6,6 +6,7 @@ import { useTranslatedPath, getLangFromUrl } from "../src/i18n/utils.ts";
 const translate = useTranslatedPath("en");
 const paths = [
   ["/", "/ru/"],
+  ["/projects/ledgertray", "/ru/projects/ledgertray"],
   ["/projects/integra-metal", "/ru/projects/integra-metal"],
   [
     "/projects/jamstack-portfolio/?ref=home&ref=case#main-content",
@@ -68,6 +69,7 @@ for (const locale of ["en", "ru"]) {
   const target = locale === "en" ? "ru" : "en";
   for (const page of [
     "",
+    "projects/ledgertray/",
     "projects/integra-metal/",
     "projects/jamstack-portfolio/",
   ]) {
@@ -98,6 +100,7 @@ for (const locale of ["en", "ru"]) {
           .map((_, el) => $(el).attr("href"))
           .get(),
         [
+          `${home}projects/ledgertray/`,
           `${home}projects/integra-metal/`,
           `${home}projects/jamstack-portfolio/`,
         ],

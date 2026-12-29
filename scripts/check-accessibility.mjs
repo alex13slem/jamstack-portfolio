@@ -1,14 +1,27 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import { load } from "cheerio";
+import { parse } from "yaml";
+
+const projects = await Promise.all(
+  (await readdir("src/content/project/en"))
+    .filter((name) => name.endsWith(".md"))
+    .map(async (name) => {
+      const markdown = await readFile(`src/content/project/en/${name}`, "utf8");
+      const data = parse(markdown.split(/^---\s*$/m)[1]);
+      return {
+        id: data.id,
+        galleryCount: Array.isArray(data.gallery) ? data.gallery.length : 0,
+      };
+    }),
+);
+const projectById = new Map(projects.map((p) => [p.id, p]));
 
 const routes = [
   "index.html",
   "ru/index.html",
   ...["", "ru/"].flatMap((locale) =>
-    ["jamstack-portfolio", "integra-metal"].map(
-      (id) => `${locale}projects/${id}/index.html`,
-    ),
+    projects.map(({ id }) => `${locale}projects/${id}/index.html`),
   ),
   "404.html",
 ];
@@ -67,8 +80,8 @@ for (const route of routes) {
   if (route === "index.html" || route === "ru/index.html") {
     assert.equal(
       $(".project-card").length,
-      2,
-      `${route}: both current projects`,
+      projects.length,
+      `${route}: all current projects`,
     );
     assert.equal(
       $('.hero-epithet[data-active="true"]').length,
@@ -86,7 +99,7 @@ for (const route of routes) {
     );
     assert.equal(
       $(".project-card img[alt][width][height]").length,
-      2,
+      projects.length,
       `${route}: SSR fallback images`,
     );
     $(".project-card a[aria-label]").each((_, link) => {
@@ -97,10 +110,14 @@ for (const route of routes) {
       );
     });
   }
-  if (route.includes("projects/integra-metal/")) {
+  const projectMatch = route.match(/^(?:ru\/)?projects\/([^/]+)\/index\.html$/);
+  const projectInfo = projectMatch
+    ? projectById.get(projectMatch[1])
+    : undefined;
+  if (projectInfo && projectInfo.galleryCount > 0) {
     assert.equal(
       $("[data-gallery-inline] img[alt][width][height]").length,
-      2,
+      projectInfo.galleryCount,
       `${route}: complete gallery before JS`,
     );
     assert.equal(
