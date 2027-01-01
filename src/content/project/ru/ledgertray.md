@@ -6,6 +6,7 @@ card_summary: "Учёт чеков в Google Drive и Sheets: BYOK AI, 5 язы�
 description: Многоканальный сервис учёта чеков и счетов с хранением в Google Drive и Google Sheets клиента, BYOK AI-распознаванием, 5 языками (включая RTL для иврита и арабского), 11 налоговыми профилями, MCP-сервером, HMAC-вебхуками, биллингом Paddle и email-шаблонами на Svelte 5.
 role: Full-stack разработчик
 site_url: https://ledgertray.com/
+github_url: https://github.com/alex13slem/ledgertray
 image_cover: /media/project/ledgertray-cover-4x3.png
 image_preview: /media/project/ledgertray-preview-4x3.jpg
 gallery:
@@ -55,8 +56,10 @@ techs:
 
 ## Что можно посмотреть
 
-В открытом доступе работают маркетинговый сайт, страница тарифов, юридические документы и полное интерактивное демо без входа на всех пяти языках, включая иврит и арабский (RTL). Скриншоты в галерее сняты в публичном демо-окружении.
+В открытом доступе работают маркетинговый сайт, страница тарифов, юридические документы и полное интерактивное демо без входа на всех пяти языках, включая иврит и арабский (RTL). Исходный код опубликован под лицензией GNU AGPL-3.0 на GitHub. Скриншоты в галерее сняты в публичном демо-окружении.
 
 [Открыть LedgerTray](https://ledgertray.com/)
 
 [Открыть интерактивное демо](https://app.ledgertray.com/en/demo)
+
+[Исходный код на GitHub](https://github.com/alex13slem/ledgertray)

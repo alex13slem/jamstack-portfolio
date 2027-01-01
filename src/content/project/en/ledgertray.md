@@ -6,6 +6,7 @@ card_summary: "BYOK receipt ledger in your Google Drive & Sheets with 5 language
 description: Multi-channel receipt and invoice workbench with customer-owned Google Drive and Google Sheets storage, BYOK AI OCR, 5 languages (Hebrew & Arabic RTL), 11 country tax profiles, scoped MCP server, HMAC webhooks, Paddle billing and Svelte 5 email templates.
 role: Full-stack developer
 site_url: https://ledgertray.com/
+github_url: https://github.com/alex13slem/ledgertray
 image_cover: /media/project/ledgertray-cover-4x3.png
 image_preview: /media/project/ledgertray-preview-4x3.jpg
 gallery:
@@ -55,8 +56,10 @@ Firestore stores only account profiles, AES-256-GCM encrypted OAuth and BYOK cre
 
 ## Explore the project
 
-The marketing website, pricing, legal pages and a full interactive demo (no sign-in required) are live across all five languages, including Hebrew and Arabic RTL modes. The gallery captures the public demo environment.
+The marketing website, pricing, legal pages and a full interactive demo (no sign-in required) are live across all five languages, including Hebrew and Arabic RTL modes. The source code is published under the GNU AGPL-3.0 license on GitHub. The gallery captures the public demo environment.
 
 [Visit LedgerTray](https://ledgertray.com/)
 
 [Try interactive demo](https://app.ledgertray.com/en/demo)
+
+[View source on GitHub](https://github.com/alex13slem/ledgertray)
