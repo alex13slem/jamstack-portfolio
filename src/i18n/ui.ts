@@ -47,6 +47,9 @@ interface UiSchema {
   "contacts.socials": string;
   "experience.present": string;
   "experience.technologies": string;
+  "openSource.title": string;
+  "openSource.prListLabel": string;
+  "openSource.openRepo": string;
 }
 
 export const ui = {
@@ -90,6 +93,9 @@ export const ui = {
     "contacts.socials": "Other ways to connect",
     "experience.present": "Present",
     "experience.technologies": "Technologies used in this role",
+    "openSource.title": "Open source",
+    "openSource.prListLabel": "Merged pull requests",
+    "openSource.openRepo": "Open repository on GitHub",
   } as const satisfies UiSchema,
   ru: {
     contact_btn_label: "Связаться",
@@ -131,6 +137,9 @@ export const ui = {
     "contacts.socials": "Другие способы связи",
     "experience.present": "настоящее время",
     "experience.technologies": "Технологии в этой роли",
+    "openSource.title": "Вклад в open source",
+    "openSource.prListLabel": "Принятые pull request",
+    "openSource.openRepo": "Открыть репозиторий на GitHub",
   } as const satisfies UiSchema,
 } as const;
 

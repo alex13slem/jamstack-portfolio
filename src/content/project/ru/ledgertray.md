@@ -27,6 +27,7 @@ techs:
   - react
   - ark-ui
   - corge
+  - mcp
   - firebase
   - cloudflare
   - svelte

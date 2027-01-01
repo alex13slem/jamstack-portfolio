@@ -7,6 +7,7 @@ const translate = useTranslatedPath("en");
 const paths = [
   ["/", "/ru/"],
   ["/projects/ledgertray", "/ru/projects/ledgertray"],
+  ["/projects/openproject-mcp", "/ru/projects/openproject-mcp"],
   ["/projects/integra-metal", "/ru/projects/integra-metal"],
   [
     "/projects/jamstack-portfolio/?ref=home&ref=case#main-content",
@@ -70,6 +71,7 @@ for (const locale of ["en", "ru"]) {
   for (const page of [
     "",
     "projects/ledgertray/",
+    "projects/openproject-mcp/",
     "projects/integra-metal/",
     "projects/jamstack-portfolio/",
   ]) {
@@ -101,6 +103,7 @@ for (const locale of ["en", "ru"]) {
           .get(),
         [
           `${home}projects/ledgertray/`,
+          `${home}projects/openproject-mcp/`,
           `${home}projects/integra-metal/`,
           `${home}projects/jamstack-portfolio/`,
         ],
